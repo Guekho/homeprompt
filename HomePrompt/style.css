@@ -1,0 +1,88 @@
+/* ===== Base ===== */
+* { box-sizing: border-box; }
+html, body { height: 100%; }
+body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,"Helvetica Neue",sans-serif; color:#333; background:#fff; }
+
+/* ===== Navbar ===== */
+.navbar { position:fixed; top:0; left:0; right:0; z-index:1000; display:flex; align-items:center; justify-content:space-between; padding:0.75rem 1rem; background:transparent; transition: background .3s, box-shadow .3s; }
+.navbar.scrolled { background:#ff7a00; box-shadow:0 4px 12px rgba(0,0,0,.15); }
+.logo svg { display:block; }
+.hamburger { display:none; background:none; border:0; color:#fff; font-size:1.5rem; cursor:pointer; }
+.nav-links { list-style:none; display:flex; gap:1rem; margin:0; padding:0; }
+.nav-links a { text-decoration:none; color:#fff; font-weight:600; padding:.45rem .7rem; border-radius:8px; transition:background .2s; }
+.nav-links a:hover { background: rgba(255,255,255,.15); }
+
+/* ===== Dropdowns ===== */
+.dropdown { position:relative; }
+.dropdown-content { display:none; position:absolute; top:110%; left:0; min-width:220px; background:#333; color:#fff; border-radius:10px; box-shadow:0 10px 22px rgba(0,0,0,.08); padding:.4rem 0; z-index:2000; }
+.dropdown-content li { list-style:none; }
+.dropdown-content a { display:block; padding:.65rem .9rem; color:#fff; border-left:3px solid transparent; transition: all .2s; }
+.dropdown-content a:hover { background: rgba(255,122,0,.15); border-left-color:#ff7a00; color:#ff7a00; }
+.dropdown:hover .dropdown-content { display:block; }
+.dropdown.open .dropdown-content { display:block; }
+
+/* ===== Hero ===== */
+.hero { background:url('banner.jpg') center/cover no-repeat; min-height:70vh; display:flex; align-items:flex-start; justify-content:center; position:relative; color:#fff; text-align:center; padding-top: calc(60px + 4vh); }
+.hero::before { content:""; position:absolute; inset:0; background:linear-gradient(to bottom,rgba(0,0,0,.55),rgba(0,0,0,.35) 50%,rgba(0,0,0,.25)); }
+.hero-text { position:relative; z-index:1; max-width:900px; padding:0 1rem; margin-top:6vh; }
+.hero-text h1 { font-size:2.6rem; font-weight:800; margin:0 0 1.2rem; text-shadow:0 2px 12px rgba(0,0,0,.25); line-height:1.15; }
+.welcome-text { font-size:1.8rem; margin-bottom:0.6rem; }
+.cta-wrap { display:flex; gap:.8rem; flex-wrap:wrap; justify-content:center; }
+
+/* ===== CTA Buttons ===== */
+.cta-btn { background:#ff7a00; color:#fff; border:0; padding:1rem 2rem; border-radius:999px; font-size:1.1rem; font-weight:800; cursor:pointer; transition:transform .15s, box-shadow .2s, background .2s; box-shadow:0 10px 24px rgba(255,122,0,.35); }
+.cta-btn:hover { background:#e96a00; transform:translateY(-1px) scale(1.02); }
+.cta-light { background:#fff; color:#ff7a00; box-shadow:0 10px 24px rgba(255,122,0,.25); }
+.cta-light:hover { box-shadow:0 12px 28px rgba(255,122,0,.35); }
+
+/* Pulse */
+.pulse { animation:pulse 1.8s infinite; }
+@keyframes pulse { 0% { transform:scale(1); box-shadow:0 0 0 0 rgba(255,122,0,.55); } 70% { transform:scale(1.03); box-shadow:0 0 0 16px rgba(255,122,0,0); } 100% { transform:scale(1); box-shadow:0 0 0 0 rgba(255,122,0,0); } }
+
+/* ===== How it works ===== */
+.how-it-works { padding:5rem 1rem 4rem; background:#f3f5f7; text-align:center; }
+.how-it-works h2 { font-size:2rem; margin:0 0 2rem; }
+.hiw-grid { display:grid; gap:1.25rem; grid-template-columns:repeat(3, minmax(0, 1fr)); max-width:1100px; margin:0 auto; }
+.hiw-card { background:#222; color:#fff; padding:2rem 1.6rem; border-radius:16px; box-shadow:0 8px 20px rgba(0,0,0,.06); transition:transform .2s, box-shadow .2s; text-align:center; }
+.hiw-card:hover { transform:translateY(-3px); box-shadow:0 12px 28px rgba(0,0,0,.12); }
+.hiw-card i { font-size:2rem; color:#ff7a00; margin-bottom:.75rem; display:block; }
+.hiw-card h3 { margin:.2rem 0 .5rem; }
+.hiw-card p { margin:0; color:#fff; font-size:0.95rem; line-height:1.45; }
+
+/* ===== Footer ===== */
+.footer { background:#222; color:#ddd; text-align:center; padding:2rem 1rem; }
+.footer a { color:#ff7a00; text-decoration:none; }
+.footer a:hover { text-decoration:underline; }
+.footer p { margin:.35rem 0; }
+
+/* ===== Modals ===== */
+.modal { display:none; position:fixed; inset:0; z-index:3000; background:rgba(0,0,0,.6); padding:1rem; overflow:auto; }
+.modal-content { background:#222; color:#fff; margin:6% auto; max-width:560px; padding:1.6rem; border-radius:14px; position:relative; box-shadow:0 15px 35px rgba(0,0,0,.18); }
+.close { position:absolute; top:12px; right:16px; font-size:1.6rem; cursor:pointer; color:#999; }
+.close:hover { color:#fff; }
+.modal-content h2 { margin:0 0 1rem; color:#ff7a00; }
+.modal-content form { display:grid; gap:.9rem; }
+.modal-content input, .modal-content select { width:100%; padding:.8rem .9rem; border:1px solid #444; border-radius:10px; font-size:1rem; background:#333; color:#fff; }
+.modal-content input:focus, .modal-content select:focus { outline:2px solid rgba(255,122,0,.4); border-color:#ff7a00; }
+.error-messages { color:#f08080; font-size:.95rem; min-height:1.1em; }
+.success { margin-top:1rem; padding:.9rem 1rem; background:#e7f7ef; color:#0a7f3f; border:1px solid #bfe9d2; border-radius:10px; }
+
+/* ===== Responsive ===== */
+@media (max-width: 1100px) { .hiw-grid { grid-template-columns:repeat(3, 1fr); } }
+@media (max-width: 900px) { .hiw-grid { grid-template-columns:repeat(2, 1fr); } }
+@media (max-width: 768px) {
+  .hamburger { display:block; }
+  .nav-links { display:none; position:absolute; top:56px; right:12px; background:#333; border-radius:12px; padding:.6rem; box-shadow:0 14px 30px rgba(0,0,0,.12); flex-direction:column; gap:.35rem; width:min(88vw,320px); }
+  .nav-links.show { display:flex; }
+  .nav-links a { color:#fff; }
+  .dropdown-content { position:static; box-shadow:none; border:0; padding-left:.4rem; background:#333; }
+  .dropdown-content a { color:#fff; }
+
+  .hero { padding-top: calc(56px + 3vh); }
+  .hero-text { margin-top:3vh; }
+  .hero-text h1 { font-size:2rem; }
+  .welcome-text { font-size:1.4rem; }
+  .cta-wrap { align-items:flex-start; } /* raises buttons slightly */
+  .cta-btn, .cta-light { padding:.9rem 1.5rem; font-size:1.05rem; }
+  .hiw-grid { grid-template-columns:1fr; max-width:600px; }
+}

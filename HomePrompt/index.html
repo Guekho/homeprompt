@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>HomePrompt – Get My Discount</title>
+  <link rel="stylesheet" href="style.css"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+  <!-- Favicon: round orange HP -->
+  <link rel="icon" type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23ff7a00'/%3E%3Ctext x='32' y='41' font-family='Arial' font-size='28' font-weight='700' text-anchor='middle' fill='white'%3EHP%3C/text%3E%3C/svg%3E">
+</head>
+<body id="top">
+  <!-- Navbar -->
+  <nav class="navbar">
+    <div class="logo">
+      <svg width="40" height="40" viewBox="0 0 64 64" aria-label="HomePrompt">
+        <circle cx="32" cy="32" r="30" fill="#ff7a00"/>
+        <text x="32" y="41" font-family="Arial" font-size="28" font-weight="700" text-anchor="middle" fill="white">HP</text>
+      </svg>
+    </div>
+    <button class="hamburger" aria-label="Toggle menu" onclick="toggleMenu()">
+      <i class="fa fa-bars"></i>
+    </button>
+    <ul class="nav-links" id="navMenu">
+      <li class="dropdown">
+        <a href="#" class="drop-trigger">About Us ▾</a>
+        <ul class="dropdown-content">
+          <li><a href="#" onclick="openModal('aboutModal')">Who We Are</a></li>
+          <li><a href="#" onclick="openModal('missionModal')">Our Mission</a></li>
+        </ul>
+      </li>
+      <li class="dropdown">
+        <a href="#" class="drop-trigger">What We Do ▾</a>
+        <ul class="dropdown-content">
+          <li><a href="#" onclick="openModal('sellersModal')">For Sellers</a></li>
+          <li><a href="#" onclick="openModal('agentsModal')">For Agents</a></li>
+        </ul>
+      </li>
+      <li class="dropdown">
+        <a href="#" class="drop-trigger">Contact Us ▾</a>
+        <ul class="dropdown-content">
+          <li><a href="#" onclick="openModal('contactModal')">Email Us</a></li>
+          <li><a href="#" id="openWhatsApp">WhatsApp / Phone</a></li>
+          <li><a href="https://www.facebook.com/yourpage" target="_blank" rel="noopener">Facebook</a></li>
+        </ul>
+      </li>
+    </ul>
+  </nav>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="hero-text">
+      <h2 class="welcome-text">Welcome to HomePrompt!</h2>
+      <h1>HomePrompt makes agents compete, so you pay lower fees.</h1>
+      <div class="cta-wrap">
+        <button class="cta-btn pulse" onclick="openModal('listModal')">Get My Discount!</button>
+        <button class="cta-btn cta-light pulse" id="showVideoBtn">Show Me How</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- How It Works -->
+  <section class="how-it-works" id="how">
+    <h2>How It Works</h2>
+    <div class="hiw-grid">
+      <div class="hiw-card">
+        <i class="fa fa-home" aria-hidden="true"></i>
+        <h3>1. List your property</h3>
+        <p>Submit your property once with details & photos, hassle-free.</p>
+      </div>
+      <div class="hiw-card">
+        <i class="fa fa-handshake" aria-hidden="true"></i>
+        <h3>2. Get agents to compete</h3>
+        <p>Top agents pitch their best commission & valuation offers for your property.</p>
+      </div>
+      <div class="hiw-card">
+        <i class="fa fa-trophy" aria-hidden="true"></i>
+        <h3>3. Make your pick</h3>
+        <p>Choose the best deal — the winning agent gets your mandate.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <p>HomePrompt Ltd</p>
+    <p>123 Main Street, Johannesburg, South Africa</p>
+    <p>CIPC Reg No: 2025/123456/07</p>
+    <p class="copyright">© 2025 HomePrompt Ltd. All rights reserved.</p>
+    <p><a href="#top">Back to Top ↑</a></p>
+  </footer>
+
+  <!-- List Property Modal -->
+  <div id="listModal" class="modal" aria-hidden="true">
+    <div class="modal-content">
+      <span class="close" onclick="closeModal('listModal')" aria-label="Close">&times;</span>
+      <h2>You’re one step away from saving on commission fees.</h2>
+      <form id="propertyForm" enctype="multipart/form-data" novalidate>
+        <input type="text" name="_gotcha" style="display:none">
+        <input type="hidden" name="_subject" value="New HomePrompt Lead">
+        <label for="name">Full Name*</label>
+        <input type="text" id="name" name="name" required autocomplete="name"/>
+        <label for="email">Email*</label>
+        <input type="email" id="email" name="email" required autocomplete="email"/>
+        <label for="cell">Cellphone*</label>
+        <input type="tel" id="cell" name="cell" required placeholder="e.g. 0821234567"/>
+        <label for="suburb">Suburb</label>
+        <input type="text" id="suburb" name="suburb"/>
+        <label for="price">Estimated Price</label>
+        <select id="price" name="price">
+          <option value="">Select Price</option>
+          <option value="100000">R100,000</option>
+          <option value="200000">R200,000</option>
+          <option value="500000">R500,000</option>
+          <option value="1000000">R1,000,000</option>
+          <option value="2000000">R2,000,000</option>
+          <option value="3000000">R3,000,000+</option>
+        </select>
+        <label for="photos">Upload Photos</label>
+        <input type="file" id="photos" name="photos" multiple accept="image/*"/>
+        <p class="consent">By submitting, you agree to HomePrompt processing your information in line with POPIA.</p>
+        <div id="formErrors" class="error-messages" aria-live="polite"></div>
+        <button type="submit" class="cta-btn">Submit</button>
+      </form>
+      <div id="successMsg" class="success" style="display:none;">Thank you! Your request was sent. We’ll contact you shortly.</div>
+    </div>
+  </div>
+
+  <!-- Info Modals -->
+  <div id="aboutModal" class="modal"><div class="modal-content"><span class="close" onclick="closeModal('aboutModal')">&times;</span><h2>Who We Are</h2><p>We’re passionate about connecting sellers with top agents who compete to give you the best deal — saving you money and time.</p></div></div>
+  <div id="missionModal" class="modal"><div class="modal-content"><span class="close" onclick="closeModal('missionModal')">&times;</span><h2>Our Mission</h2><p>To create more choice, transparency, and better deals for every property seller.</p></div></div>
+  <div id="sellersModal" class="modal"><div class="modal-content"><span class="close" onclick="closeModal('sellersModal')">&times;</span><h2>For Sellers</h2><p>List once, let agents compete, and pick the best offer — it’s that simple.</p></div></div>
+  <div id="agentsModal" class="modal"><div class="modal-content"><span class="close" onclick="closeModal('agentsModal')">&times;</span><h2>For Agents</h2><p>Access motivated sellers and compete to win exclusive mandates.</p></div></div>
+  <div id="contactModal" class="modal"><div class="modal-content"><span class="close" onclick="closeModal('contactModal')">&times;</span><h2>Contact Us</h2><p>Email: hello@homeprompt.co.za</p></div></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
